@@ -84,3 +84,7 @@ Peiwei Wu and Qian Peng. *A cubic counting radius for soluble chief
 factors*. Preprint, December 28, 2026. The [citation file](CITATION.cff)
 specifies the preprint as the preferred citation for the verification
 software.
+
+## Lean 4 Stage-1 formalization archive (`v1.0.1`)
+
+The archive `grigorchuk-gap-one-third-lean4-v101.tar.gz` accompanies this release with a Stage-1 Lean 4 formalization of the finite-group budget, cubic-radius, Frattini, and separation algebraic core (checked independently under `lake --wfail build`, `lean4checker`, and `nanoda_bin` using only standard axioms `propext`, `Classical.choice`, `Quot.sound`; global asymptotic growth and group-theoretic arguments remain in the manuscript). Full scope boundaries are documented in `LEAN_BUNDLE/SCOPE.md`.
