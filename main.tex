@@ -1,0 +1,1818 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=6.12in,textheight=9in,centering,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{25,48,70}
+\usepackage[colorlinks=true,linkcolor=linkink,citecolor=linkink,urlcolor=linkink,
+  bookmarksnumbered=true,pdfdisplaydoctitle=true,
+  pdftitle={A cubic counting radius for soluble chief factors},
+  pdfauthor={Peiwei Wu and Qian Peng},
+  pdfsubject={Word growth and virtual nilpotence of residually soluble groups}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\F}{\mathbf F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\dd}{\delta}
+\newcommand{\D}{\mathrm D}
+\newcommand{\T}{\mathrm T}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\secref}[1]{\S\ref{#1}}
+\newcommand{\secrefs}[2]{\S\S\ref{#1}--\ref{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovetopsep}{1pt}
+\setlength{\belowbottomsep}{1pt}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=8000
+\raggedbottom
+
+\title{A cubic counting radius for soluble chief factors}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author: \texttt{qianpeng@student.unimelb.edu.au}}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $G$ be a finitely generated group with word growth $\gamma$.
+Suppose that $\log\gamma(n)\le Cn^{1/3}$. In every finite soluble quotient
+of $G$, each self-centralizing minimal normal subgroup of rank $r$ has a
+basis represented by words of length $O_C(r^2)$. Binary products of these
+words give $2^r$ elements at radius $O_C(r^3)$. It follows that a residually
+soluble group with $\log\gamma(n)=o(n^{1/3})$ is virtually nilpotent.
+The key step uses two successive primitive permutation actions. If short
+powers of commutators fail to give a nonidentity word in the desired
+kernel, they force a quadratic identity on a module in the next action.
+This makes the remaining sign kernel central. We treat the resulting
+central extension on four points and the affine action on nine points
+explicitly.
+\end{abstract}
+
+\section{Growth and short bases}\label{intro}
+
+How slowly can the balls of a finitely generated group grow if the group
+is not virtually nilpotent? Gromov's theorem \cite{Gromov} rules out
+polynomial growth. Grigorchuk's gap conjecture \cite{Gap} asks whether
+growth strictly below $\exp(\sqrt n)$, in the comparison of growth
+functions up to linear rescaling, already forces virtual nilpotence.
+For residually soluble groups we obtain a sufficient condition at the
+scale of the cube root. The reason for this exponent is a bound on
+word length in finite quotients.
+
+Fix a finite symmetric generating set of $G$. Write $B(n)$ for the ball
+of radius $n$, including the identity, and $\gamma(n)=|B(n)|$.
+Every quotient carries the image generating set. Write $|x|$ for word
+length when $x$ is an element, and use natural logarithms unless a base
+is indicated. A chief factor is a minimal nonidentity normal subgroup
+of a quotient. In a finite soluble group it is elementary abelian, so its
+rank is its dimension over the prime field.
+
+\begin{theorem}\label{basis}
+Suppose $\log\gamma(n)\le Cn^{1/3}$ for every integer $n\ge1$.
+Let $Q$ be a finite soluble quotient of $G$ and let $V$ be a minimal
+nonidentity normal subgroup of $Q$ with $C_Q(V)=V$. Write $|V|=p^r$.
+There is a constant $K=K(C)$ such that the image of
+$B(\lceil Kr^2\rceil)$ contains a basis of $V$. In particular,
+\begin{equation}\label{count}
+  \gamma\bigl(\lceil(K+1)r^3\rceil\bigr)\ge 2^r .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{gap}
+If $G$ is finitely generated and residually soluble, then
+\begin{equation}\label{implication}
+    \log\gamma(n)=o(n^{1/3}) \quad\Longrightarrow\quad
+    G\text{ is virtually nilpotent}.
+\end{equation}
+The same implication holds if every finitely generated perfect normal
+subgroup of $G$ is finite.
+\end{theorem}
+
+Residual solubility means that soluble quotients separate the elements
+of $G$. In particular, under either group hypothesis in
+Theorem~\ref{gap}, a bound $\gamma(n)\le\exp(O(n^\theta))$ for a fixed
+$\theta<1/3$ suffices. The little-oh hypothesis matters. When ranks are
+unbounded, \eqref{count} gives a lower bound along a sequence of radii,
+with no control on the ratios of consecutive radii.
+
+\subsection{The chief-factor argument}
+
+Wilson \cite{Wilson05} introduced the use of ranks of self-centralizing
+chief factors in this problem. His later theorem \cite{Wilson11} gives
+virtual nilpotence for residually soluble groups under
+$\gamma(n)/\exp(n^{1/6})\to0$. Eberhard and Maini
+\cite[Theorem~1.1]{EM} proved the implication with
+$\log\gamma(n)=o(n^{1/4})$. We use their treatment of the bounded-rank
+case, their normal-closure argument and their use of both abelian and
+class-two factors \cite[\S\S2--4]{EM}. The additional assertion in
+Theorem~\ref{gap} is related to Gupta's result \cite{Gupta} on perfect
+derived subgroups. For the same restriction on perfect normal subgroups,
+his hypothesis is $\log\gamma(R)\le R^{1/256}/8$ at a single integer
+radius $R\ge1$. For a different class, Eberhard, Maini, Sabatini
+and Tracey \cite[Corollary~1.11]{EMST} obtain a positive exponent
+depending on $d$ for finitely generated groups acting faithfully on an
+infinite rooted $d$-regular tree.
+
+To see where the exponent enters, take a basis whose $r$ elements have
+length at most $L$. Its ordered products with exponents in $\{0,1\}$
+give $2^r$ different images at radius $rL$. In the proof of
+\cite[Theorem~1.1]{EM} one can take $L=O_C(r^3)$ under the growth bound
+of Theorem~\ref{basis}. We keep the same count and reduce the bound
+on $L$ to $O_C(r^2)$. The other case, in which the ranks are bounded,
+uses the classical growth theorem for residually nilpotent groups
+and the Milnor--Wolf theorem, as detailed in \secref{infinite}.
+
+\subsection{Why two successive actions matter}
+
+The action of $Q/V$ on $V$ is irreducible. The induced permutation
+action on a system of summands can involve arbitrarily many successive
+primitive actions of degree three or four. Replacing a group by its
+derived group multiplies the length bound by four before taking normal
+closure. Even on $S_3$ two such steps cost $16$. On $h$ successive
+three-point levels the resulting multiplier is
+$16^h=(3^h)^{\log_3 16}$. For comparison, a basis exponent
+$\kappa=\log_3 16$ would give a counting exponent
+$1/(1+\kappa)=\log 3/\log 48=0.283791\ldots$. Squaring generators
+can fail to produce any nonidentity word, as the two adjacent
+transpositions in $S_3$ illustrate.
+
+We arrange that the operation at one level also makes the action at
+the next level even when required. The three-point action then starts
+inside $C_3$. A word $[x,x^g]^2$ of weight eight fixes these three points
+and kills one subsequent sign. If every such word is trivial in $Q$,
+translations in the next action impose a quadratic identity that forces
+the sign kernel to be central. With four points a central extension of
+$A_4$ can still have nonabelian derived group. In \secref{four} we use
+the full action on the next four points to handle this case. A different
+calculation with cycles of lengths four and six deals with degree nine
+in \secref{nine}.
+
+The estimates are combined in \secref{budget}. A cost of $18$ for a four
+followed by a three is affordable because the reverse step costs $8$,
+and $18\cdot8=(4\cdot3)^2$. Repeated fours, on the other hand, require
+a cost of $16$ per step. The argument keeps track of this distinction
+even when binary levels intervene. We also give a separate sharp
+radius-four result for testing exponent three in \secref{cubes}.
+
+
+\section{Normal closures and local conjugation}\label{lengths}
+
+Write $x^g=g^{-1}xg$, $[x,y]=x^{-1}y^{-1}xy$ and use left-normed
+commutators. Put $\D(N)=N'$ and $\T(N)=[N',N]$. Throughout
+\secrefs{lengths}{budget} the hypotheses of Theorem~\ref{basis} are in force.
+
+\subsection{Keeping the minimal normal subgroup}
+
+Minimality makes $V$ elementary abelian. Indeed, the last nontrivial
+derived term of $V$ is characteristic and abelian, and in a finite
+abelian group the elements killed by a suitable prime form a nonzero
+characteristic subgroup. Every nonidentity normal subgroup $N$ of $Q$
+contains $V$. Otherwise $N\cap V=1$ implies $[N,V]=1$ and hence
+$N\le C_Q(V)=V$. If $N>V$, then $[N,V]=V$ by minimality and
+self-centralization. Consequently
+\[
+      \D(N)\ge\T(N)\ge V,\qquad Z(N)=1 .
+\]
+Indeed $Z(N)$ is normal in $Q$ and contained in $V$, and cannot
+contain $V$.
+
+We begin with $N=Q$ and at each step have a nonidentity $Q$-normal
+subgroup $N$ generated by a finite symmetric set $X$ of length at most
+$L$. To \emph{clear} an action means to replace $N$ by such a subgroup
+in the kernel of that action. We can take the $Q$-normal closure of
+any nonidentity word in $N$. We stop the descent when $N=V$ or as soon
+as we find a nonidentity element of $V$.
+
+A step has \emph{weight} $a$ if its normal generators have length at
+most $aL$, apart from the additive cost of specified conjugators.
+The operations $\D$ and $\T$ have weights $4$ and $10$. Simple and triple
+commutators of generators normally generate the respective subgroups in
+$Q$, since factoring them out makes the generators commute or makes
+their pairwise commutators central. A further useful step applies when a
+nonidentity word $w\in N$ has central image in one or more actions. If
+$N>V$, choose $z\in X$ with $[w,z]\ne1$, possible since $Z(N)=1$.
+This clears all those actions at length at most $2(|w|+L)$.
+
+\begin{lemma}[Normal closure]\label{closure}
+In $G$ or any marked quotient, the normal closure of a finite set of
+words of length at most $M\ge1$ has a finite generating set of length at
+most
+\begin{equation}\label{root}
+                      M+A\sqrt M ,
+\end{equation}
+where $A$ depends only on $C$.
+\end{lemma}
+
+\begin{proof}
+We give the specialization of \cite[Lemma~3.3]{EM} that we need.
+Let $H_i$ be generated by all conjugates of the given words by words
+of length at most $i$. Equality $H_i=H_{i+1}$ gives normality. If the
+first $k$ inclusions are strict, choose a conjugate $u_i$ in
+$H_i\setminus H_{i-1}$ for each $1\le i\le k$. The $2^k$ ordered
+products $u_1^{\epsilon_1}\cdots u_k^{\epsilon_k}$, $\epsilon_i\in\{0,1\}$,
+are distinct. In a purported equality, cancellation after the last
+differing index $i$ would put $u_i$ in $H_{i-1}$. The length is at most
+$kM+k(k+1)$. Since balls in a quotient are images of balls, we have
+\[
+ k\log 2\le C(kM+2k^2)^{1/3},\qquad
+ k^2\le D_0(M+2k),\qquad D_0=(C/\log 2)^3.
+\]
+If $k\le M$ then $k\le\sqrt{3D_0M}$, and otherwise $k\le3D_0$.
+The chain therefore stops. Taking
+$A=2\max\{\sqrt{3D_0},3D_0\}$ accounts for the conjugators.
+\end{proof}
+
+In particular, one nonzero element of $V$ suffices. Its normal closure
+is $V$, and a subset of any generating set of $V$ is a basis.
+
+\subsection{From one vertex to all vertices}
+
+We will use a rooted tree on which $Q$ acts transitively at each level.
+The following observation explains the two different roles of a local
+action. It supplies a short representative for a chosen conjugation
+at one vertex, and it determines which conditions pass to a normal
+closure across the whole level.
+
+\begin{lemma}[Transport and lifting]\label{transport}
+Suppose $N\trianglelefteq Q$ fixes a level of $m$ vertices pointwise.
+At a vertex $v$ let $H_v$ be the image of the stabilizer $Q_v$ on a
+fixed finite number of levels below $v$ and put $J_v=\operatorname{im}(N\to H_v)$.
+Then $J_v\trianglelefteq H_v$, and the pairs $(H_v,J_v)$ at different
+vertices are conjugate by transport. Every prescribed element of $H_v$
+has a lift in $Q_v$ of length at most $2m|H_v|$.
+
+Suppose $B_v\trianglelefteq H_v$ fixes a lower level pointwise. Its
+images on the subtrees at that level are normal in the corresponding
+stabilizer images and conjugate under transport.
+\end{lemma}
+
+\begin{proof}
+Normality follows from $N\trianglelefteq Q$ and $N\le Q_v$.
+An element taking one descendant of $v$ to another at the same depth
+must fix their common ancestor $v$. The stabilizer of a descendant is
+contained in $Q_v$. These facts give the transport and normality
+assertions, also after an equivariant reduction retaining the action
+on the lower level.
+
+A spanning tree of the coset graph of $Q_v$ gives representatives of
+length at most $m-1$. Inserting representatives and their inverses
+between consecutive letters in a stabilizer word gives Schreier
+generators of length at most $2m-1$. In $H_v$ a shortest path in these
+generators has at most $|H_v|-1$ edges.
+\end{proof}
+
+We prescribe elements only in the actual local image. A desired
+conjugator in a further quotient is first lifted to $H_v$. Even when
+the prescription comes from $J_v$, the short lift $g$ need only belong
+to $Q_v$. It may move other vertices. Nevertheless $x^g\in N$ for
+$x\in N$. Thus every word used below must reach its stated target for
+\emph{all} admissible local substitutions. Kernels and normal local
+conditions invariant under transport are preserved by $Q$-normal
+closure. Nonvanishing at \emph{one} vertex then suffices.
+
+Conversely, when every tested word is the identity in $Q$, we may vary
+the conjugator over the whole image at any chosen vertex. We call this
+the negative case of the test. Vanishing only in the quotient we wish
+to clear would give no such information. Several successive changes
+of the conjugator at one vertex can be composed there and lifted once.
+We never prescribe conjugators independently at distinct vertices.
+
+\subsection{Accumulating length bounds}
+
+For successive weights $a_i\ge2$ and additive costs $b_i\ge0$, put
+$L_0=1$, $M_i=a_iL_{i-1}+b_i$, $L_i=M_i+A\sqrt{M_i}$ and
+$P_i=\prod_{j=1}^i a_j$. Then
+\begin{equation}\label{cost}
+ \frac{L_k}{P_k}\le
+ \left(1+\sum_{i=1}^k\frac{b_i}{P_i}\right)
+ \exp\left(A\sum_{i\ge1}2^{-i/2}\right).
+\end{equation}
+Indeed $M_i\ge P_i\ge2^i$, so dividing by $P_i$ adds $b_i/P_i$ to
+the previous ratio and multiplies the result by at most
+$1+A2^{-i/2}$. We may enlarge a weight at will. If several words
+are tested, only the chosen word contributes to length. On reaching
+$V$ early we can use the full bound for the unfinished sequence.
+
+
+\section{Primitive actions and linear estimates}\label{linear}
+
+Conjugation embeds $Q/V$ as an irreducible soluble subgroup of
+$\GL_r(p)$. Decompose $V$ into the largest possible number $t$ of
+nonzero summands permuted by $Q$. Irreducibility makes the action
+transitive. The stabilizer of one summand acts irreducibly and
+primitively on it. A proper invariant subspace would transport to
+a proper invariant direct sum, and a finer permuted decomposition
+would transport to a refinement. Identifying the summands by transport
+embeds $Q/V$ in $J^t\rtimes P$, where $J$ is this primitive linear
+image of dimension $\ell=r/t$ and $P$ is transitive of degree $t$.
+
+Take a maximal proper block in the permutation action, pass to the
+action on its translates, and repeat within the block with its
+transitive stabilizer. A block here is a nonempty set whose translates
+are equal or disjoint. This gives a rooted tree with successive
+primitive degrees $q_1,\ldots,q_s$ of product $t$. The group fixing a
+level pointwise has homomorphisms to the actions below its vertices.
+An element moving that level need not have such coordinate projections.
+
+In a faithful soluble primitive permutation group a minimal normal
+subgroup is transitive, by its orbits, and regular, by commutativity.
+Identifying the points with this elementary abelian group gives an
+affine action
+\begin{equation}\label{affine}
+  \F_p^d\rtimes H,\qquad q=p^d,\qquad
+  H\le\GL_d(p)\text{ soluble and irreducible}.
+\end{equation}
+Here the prime may vary with the level. An invariant proper nonzero
+subspace would give blocks. The translations are self-centralizing,
+so every nonidentity normal subgroup contains them.
+
+\subsection{The primitive linear estimate}\label{structure}
+
+Let $\dd$ denote derived length, with $\dd(1)=0$. It is subadditive
+across extensions, takes the maximum on direct products and cannot
+increase on passing to a subgroup or quotient. We recall the part of
+the structure of primitive soluble linear groups needed here
+(cf.\ \cite[Theorem~4.3]{EM}). We give the argument to keep track of
+the dimensions in small characteristics.
+
+For primitive $J\le\GL_\ell(p)$ choose an abelian normal subgroup $A$
+maximal by inclusion and put $C_*=C_J(A)$. A simple $A$-submodule
+and its $J$-translates span the natural space. Selecting translates
+not yet contained in their sum gives a direct sum of simple modules.
+Grouping these by isomorphism type gives intrinsic components, since
+maps between inequivalent simples are zero. The components are permuted
+by $J$, so primitivity leaves just one type. On a simple module the
+commutative algebra generated by $A$ acts through a field, by taking
+the quotient by the annihilator of a cyclic generator. This annihilator
+is the same on every copy. The algebra on the whole space is therefore
+a field $E=\F_{p^e}$, with $e\mid\ell$. Hence $A\le E^\times$ is
+cyclic, and $J/C_*$ embeds in the cyclic field automorphism group of
+$E$ over $\F_p$. In particular $J=C_*$ if $e=1$.
+
+If $C_*=A$, then $\dd(J)\le2$. Otherwise choose successively subgroups
+$B_i$ containing $A$ in the common centralizer in $C_*$ of the preceding
+ones. Whenever that centralizer exceeds $A$, it is normal in $J$, so
+we may take $B_i/A$ minimal nonzero normal in $J/A$. This is an
+elementary abelian group of some prime characteristic $u_i$. Since
+$A$ is central in $C_*$ and $u_i$-th powers in $B_i$ lie in $A$,
+commutation gives an alternating bilinear pairing
+\[
+    B_i/A\times B_i/A\longrightarrow A[u_i],
+    \qquad A[u_i]=\{a\in A:a^{u_i}=1\}.
+\]
+The pairing is nonzero by maximality of $A$. Its radical is $J$-invariant
+and hence trivial by minimality. Thus $u_i\mid p^e-1$, the target has
+order $u_i$, and $B_i/A$ has even dimension $2m_i$ over $\F_{u_i}$.
+Each choice strictly shrinks the common centralizer, which ends at $A$.
+
+Put $B=\prod_i B_i$, taking $B=A$ for an empty family. Distinct factors
+commute and $B$ has class at most two. The kernel in $C_*$ of the action
+on all the $B_i/A$ is $B$. Indeed, a kernel element defines a commutator
+functional on each space. Nondegeneracy realizes it by an inner
+automorphism from the corresponding factor. Removing these actions
+leaves an element of $A$. Thus $C_*/B$ embeds in the product of the
+$\Sp_{2m_i}(u_i)$. The larger image of $J$ on each $B_i/A$ is
+irreducible by minimality.
+
+The dimensions satisfy the joint divisibility condition
+\[
+                        \prod_i u_i^{m_i}\ \mid\ \ell/e .
+\]
+To see it, lift one half of each symplectic basis to a commuting family
+of $E$-linear operators. Each lift has scalar $u_i$-th power, with
+$u_i\ne p$, and diagonalizes over a splitting field. The paired lifts
+multiply the corresponding eigenvalues independently by primitive
+$u_i$-th roots, fixing all the other eigenvalues. The simultaneous
+eigenspaces occur in equal-dimensional orbits of the asserted size.
+
+Let $b(n)$ bound the derived length of soluble irreducible linear groups
+of dimension $n$ over prime fields. For a nonempty family we have
+\begin{equation}\label{primitive}
+         \dd(J)\le \one_{\{e>1\}}+2+\max_i b(2m_i).
+\end{equation}
+For any term one can instead bound the symplectic image itself. On a
+plane $\Sp_2(u)=\SL_2(u)$. In characteristics two and three we use the
+respective bounds $2$ and $3$, from $\GL_2(2)\cong S_3$ and the quaternion
+calculation at the start of \secref{nine}.
+
+\subsection{Derived lengths and the exceptional degrees}\label{degrees}
+
+We prove simultaneously that for transitive soluble $P$ of degree $t$
+and irreducible soluble linear groups of dimension $\ell$ we can use
+\begin{equation}\label{induction}
+       \dd(P)\le 3\log_2 t,\qquad b(\ell)=2+3\log_2\ell .
+\end{equation}
+At a given size prove the permutation assertion first. Proper block
+decompositions add the bounds, and in \eqref{affine} we have $d<q$ and
+$1+b(d)\le3d\le3\log_2q$. In the imprimitive linear case with $k$
+summands use $b(\ell/k)+3\log_2 k=b(\ell)$.
+
+Dimension one is cyclic. For dimension two treat characteristic two
+first, using $S_3$. In odd characteristic a nonempty family forces
+$(e,u,m)=(1,2,1)$, giving a bound of $4$. In dimension four over
+$\F_2$ the family is empty in the primitive case. The imprimitive
+bound is $3$, using two planes or the action on four lines. In odd
+characteristic the only possibilities have $u=2$ and $m=1$ or $2$,
+with $e=1$ for $m=2$. Both the primitive and imprimitive bounds are
+at most $5$. This order of proof deals with the possible equal-dimension
+calls in \eqref{primitive}.
+
+For the remaining dimensions, a term with $m=1$ contributes at most
+$7$ including the initial terms in \eqref{primitive}, or $6$ for
+$\ell=3$ since then $e=1$. For $m=2$ the contribution is at most
+$6$ if $u=2$, and at most $8$ if $u\ge3$, when $\ell\ge9$.
+For $m=3$ and $\ell=8$ we have $e=1$ and the integer bound is
+\[
+             2+\lfloor b(6)\rfloor=11=b(8),
+             \qquad 2^{11}<16\cdot6^3<2^{12}.
+\]
+For $m=3$ and $\ell>8$ one has $\ell\ge16$ and $3+b(6)<14$.
+For $m\ge4$ use $2m\le2^{m-1}$ and $\ell\ge2^m$, giving
+$3+b(2m)\le2+3m\le b(\ell)$. This proves \eqref{induction}.
+
+Returning to primitive $J$, we obtain the stronger estimate
+\begin{equation}\label{linearbound}
+                         4^{\dd(J)}\le C_0\ell^2 .
+\end{equation}
+An empty family costs at most $16$. Otherwise $m_i\le\log_2\ell$,
+so the left side is at most $4^5(2\log_2\ell)^6$. We may take
+$C_0=4^5\cdot12^6$, since $x^6/4^x$ decreases for $x\ge6$.
+
+For small $d$ we use the following upper bounds for $\dd(H)$
+in \eqref{affine}.
+\begin{center}
+\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+$p\backslash d$&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+\midrule
+$2$&0&2&2&3&2&6&2&5&4&4&2&7&2&4&4&6\\
+$3$&1&4&3&5&3&6&3&8&10&10&11&11&12&12&12&13\\
+$\ge5$&1&4&5&5&6&6&6&8&10&10&11&11&12&12&12&13\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here is a recurrence for the table. In each dimension $d>1$ start
+at $2$ and take the maximum with the following bounds.
+\begin{itemize}
+\item For each block count $k>1$ dividing $d$, add to the entry at
+$d/k$ the permutation bound $1,2,3,2,3,2,4$ for $k=2,\ldots,8$,
+respectively, or $\lfloor3\log_2 k\rfloor$ thereafter. The small bounds
+follow from \eqref{affine} and block products. For $k=8$ one uses that
+in dimension three over $\F_2$ the family is empty and a decomposition
+into lines is impossible. Indeed a permuted basis fixes its sum, so
+we omit $k=d$ throughout characteristic two.
+\item For each $e\mid d$ and prime power $u^m\mid d/e$ with $m\ge1$,
+require $u\mid p^e-1$ in the first two rows. In the last row allow all
+such $u^m$, including $u=3$ at $d=3,e=1$, possible at $p=7$.
+Add $\one_{\{e>1\}}+2$ to the plane bound $2,3,4$ for $u=2,3,\ge5$,
+respectively, if $m=1$. For $m>1$ add it to the dimension $2m$ entry
+in characteristic $u$, processing characteristic two first.
+\end{itemize}
+
+For every degree outside the list
+\begin{equation}\label{exceptions}
+          2,3,4,5,7,8,9,16,25,27,49,64,81,125
+\end{equation}
+the affine action costs at most $q^2/4$ to clear by $1+\dd(H)$
+derived steps. Indeed, we need $4^{2+\dd(H)}\le p^{2d}$. In the table
+compare at $p=2,3,5,7,11$, the last value covering all larger primes.
+For $d\ge17$ use $4^{2+b(d)}=256d^6\le4^d$, which holds at $17$
+and propagates by $(18/17)^6<4$. The factor of four saved here can
+pay for an initial sign on the next action.
+
+
+\section{Detecting a sign in the next action}\label{signs}
+
+Consider a nonbinary level of degree $q$, called the \emph{head}, followed
+by $b$ binary levels. We call these $1+b$ levels a segment. In the local
+arguments $0\le b\le7$. Below each of the $q2^b$ resulting positions
+we may need to impose a sign condition on a further primitive action,
+called the terminal action. We will clear the segment and make all
+these signs even, leaving the rest of the terminal action for the
+next step.
+
+At degrees three and four use the ordinary sign. At four this is also
+the sign of the action on the three partitions into pairs. The map
+$S_4\to S_3$ on these pairings has kernel the regular Klein four group
+$R$. At nine take the sign on the four lines in $\F_3^2$ induced by
+the linear part. It equals the determinant with $-1$ odd, as we verify
+in \secref{nine}.
+
+The projective image at nine has no fixed line by irreducibility.
+A subgroup of $S_4$ without a fixed point is either a $2$-group or
+contains $A_4$. In the intransitive case the orbits are two pairs,
+and in the transitive case the possible orders are $4,8,12,24$.
+Denote the two types of degree nine by $9_p$ and $9_f$ respectively.
+The distinction refers to the ambient projective image.
+
+\subsection{The terminal translation module}\label{terminal}
+
+At a fixed entrance vertex $v$ use $H_v$ and $J_v$ as in
+Lemma~\ref{transport}, including the terminal actions. At a terminal
+degree $3,4$ or $9_f$ retain only the action in $S_3=C_3\rtimes C_2$,
+using pairings at four and the projective action followed by pairings at
+$9_f$. Each ambient image contains $C_3$. At four this follows from
+irreducibility of the linear action on $\F_2^2$. At $9_p$ retain the
+affine action on $\F_3^2$, whose linear group is a $2$-group since the
+scalar kernel has order two. In each case the sign is the determinant
+on the retained translation space.
+
+In this reduced image of $J_v$ let $B$ be the kernel on the segment,
+let $W$ be its intersection with the product of terminal translation
+groups, and let $S$ be the image of $B$ in the vector of signs.
+If $S\ne0$, then $W$ projects onto every translation space. Indeed,
+the projections of $B$ are conjugate and normal in the respective
+ambient images by Lemma~\ref{transport}. In the $S_3$ case a normal
+subgroup containing an odd permutation is all of $S_3$, so $B'$ suffices.
+At $9_p$ each projection contains the translations by \eqref{affine}.
+Its last nonidentity derived term is abelian and normal in the
+ambient primitive group, hence equals the translations by
+self-centralization. The derived lengths agree by transport, so
+the same derived term of $B$ works in all coordinates.
+
+The elementary abelian $3$-group $W$ is normal in the reduced image.
+On additive modules we write operators on the left, so $x$ acts by
+$w\mapsto xwx^{-1}$.
+
+\begin{lemma}[Vanishing of the commutator tests]\label{negative}
+Suppose $3\nmid e$, $e\ge1$, and $[x,y]^e$ fixes the segment and kills
+the terminal signs for every $x,y\in N$. For each $x\in X$ test
+\begin{equation}\label{test}
+                              [x,x^g]^e
+\end{equation}
+with the short lifts of Lemma~\ref{transport} at every entrance.
+If all tests give the identity in $Q$, then in the image of $N$
+retaining only the segment and the terminal signs, the kernel over
+the segment is central. If the segment image has order prime to three,
+this kernel is trivial.
+\end{lemma}
+
+\begin{proof}
+Assume $S\ne0$. Choose a lift of $w\in W$ for $g$ and let $X_0$ denote
+the operator of $x$. In the reduced image $x^w=xa$ with
+$a=(1-X_0^{-1})w$. Since $[x,xa]=(1-X_0^{-1})a$, the hypothesis gives
+\[
+       e(1-X_0^{-1})^2w=0,\qquad (1-X_0)^2=0,\qquad X_0^3=1 .
+\]
+The last two assertions use $3\nmid e$ and characteristic three.
+
+The action of $B$ on $W$ factors through a $2$-group. Averaging
+projections onto invariant subspaces makes $W$ a direct sum of simple
+$B$-modules. The operator $X_0$ permutes its isotypic components since
+$x$ normalizes $B$. A three-cycle would send a nonzero vector $w$ in
+one component to vectors $X_0w,X_0^2w$ in the other two. The three terms
+of $(1-X_0)^2w$ could not cancel. Thus every type is fixed.
+
+In detail, let $\pi_i$ be projection to coordinate $i$, let $\rho_i$
+denote the action of $B$ there, and let $L_i$ be the linear transport
+from $i$ to $xi$. Then for $z\in B$,
+\[
+ \pi_{xi}X_0=L_i\pi_i,\qquad
+ \rho_{xi}(z)=L_i\rho_i(x^{-1}zx)L_i^{-1}.
+\]
+Each $\pi_i$ is onto. Twisting a simple constituent by conjugation
+preserves its type by the preceding paragraph. Thus the two coordinate
+modules are isomorphic with the same determinant on $B$. Every sign
+vector in $S$ is fixed by $x$, proving centrality since $X$ generates $N$.
+
+If the segment image has order prime to three, so does the whole
+operator image on $W$, since $B$ acts through a $2$-group. Each $X_0$
+must then be the identity. Surjectivity onto the individual translation
+spaces forces all the determinants of $B$ to be trivial.
+\end{proof}
+
+\subsection{Elementary abelian actions at the head}\label{elementary}
+
+Suppose the remaining head action of $N$ is elementary abelian of
+characteristic $p$. It need not be transitive. Clearing the head alone
+costs four. The cost including $b$ binary levels and a terminal sign is
+at most
+\begin{equation}\label{elementcost}
+                              8\cdot4^b .
+\end{equation}
+A binary tree of height $h$ has automorphism group of exponent dividing
+$2^h$, by squaring to fix the first level and inducting. A commutator
+fixes the abelian head, so \eqref{test} with $e=2^{b+1}$ works at
+weight $8\cdot2^b$ if some test survives in $Q$.
+
+Otherwise apply Lemma~\ref{negative}. For $p=2$ the sign kernel is
+trivial, so $b+1$ derived steps suffice. For odd $p$ and $b=0$ the
+extension is central over an abelian group of odd exponent. Its
+commutators have order dividing both $p$ and two, and one derived
+step suffices.
+
+For $b\ge2$ two successive binary levels have group contained in
+$C_2^2\rtimes C_2$ with the swap action, of class at most two.
+Clear the head by $\D$, the first pair by $\T$ and the rest by $\D$.
+The resulting image lies in the central sign kernel. Bracket a
+nonidentity generator of the subgroup just obtained with a generator
+from the original $X$. The total weight is at most
+\[
+                   2(4\cdot10\cdot4^{b-2}+1)\le8\cdot4^b .
+\]
+As usual, if the descent has reached $V$ this final bracket is unnecessary.
+
+\paragraph{One intervening binary level.}
+Let $b=1$ and $p$ be odd. In the image $J$ on the head, the binary
+level and the terminal signs, write $Z$ for the central sign kernel
+and $B_0$ for the kernel on the head. Then $E_0=B_0/Z$ is elementary
+abelian of characteristic two. Commutation induces a pairing from
+$E_0\times E_0$ to $Z$. Each $[x,x^g]^2$ has image in $Z$. If one
+survives in $Q$, a bracket with an original generator finishes at weight
+$2(8+1)=18$.
+
+Otherwise vary $g$ over lifts of $B_0$. Modulo $Z$ the images of
+$[x,x^g]$ range over $(x-1)^2E_0=(x-1)E_0$, by the same calculation
+as in Lemma~\ref{negative}. Indeed the action factors through the odd
+order head, so $E_0=E_0^x\oplus(x-1)E_0$, and replacing $x$ by its
+inverse does not change the image. Every lift of each vector in
+$(x-1)E_0$ has square one since $Z$ is central of exponent dividing two.
+Polarization shows that the pairing vanishes on this subspace.
+Invariance makes it pair trivially with $E_0^x$ as well. Summing over
+the generators gives $[E_0,J]$ in the radical.
+
+In $J/Z$ modulo $[E_0,J]$ the kernel over the head is central of
+exponent dividing two and the head is abelian of odd order. As for
+$b=0$, the quotient is abelian. Thus $J'$ maps into $[E_0,J]$,
+whence $J''=1$ by the radical assertion. Two derived steps suffice.
+This proves \eqref{elementcost}.
+
+\subsection{Preparing a five-point action}\label{five}
+
+Suppose the segment image has order prime to five and its derived
+group has exponent dividing $e$ with $5\nmid e$. Use \eqref{test}
+without asking for a terminal sign. A nonidentity value clears the
+segment at weight $4e$. If all tests vanish, then after clearing the
+segment by any method within $N$, the following degree-five actions
+are contained in the translations.
+
+Indeed, retain the terminal actions in
+$\F_5\rtimes\F_5^\times$. If the kernel over the segment has a nontrivial
+linear projection, its local projections contain the translations,
+and their derived groups equal the translations since each nonidentity
+scalar has invertible difference from $1$. On the resulting module the
+quadratic identity in Lemma~\ref{negative} gives $X_0^5=1$. The
+segment and the terminal linear groups have orders prime to five, so
+all $X_0$ act trivially. Surjectivity gives a contradiction.
+
+
+\section{Four-point levels}\label{four}
+
+Suppose the head action is already inside $A_4$ in every coordinate.
+A preceding operation or one initial $\D$ ensures this. Write
+$F=\F_2^4$, $U=\ker(\sum:F\to\F_2)$ and $\one=(1,1,1,1)$.
+In the action on four points with one sign at each point we have
+\begin{equation}\label{pairdiff}
+ (F\rtimes A_4)'\le U\rtimes R,\qquad
+             (v-1)U\le\ang{\one}\quad(v\in R).
+\end{equation}
+Indeed the total sign is a homomorphism and the two pair sums of an
+even vector agree for a double transposition. Thus every commutator
+square is a central constant vector and every commutator fourth power
+is trivial in this action.
+
+\begin{lemma}\label{fours}
+Clearing the four points and an arbitrary following sign costs at most
+$18$. If the sign comes from a second four-point action, the cost is
+at most $16$.
+\end{lemma}
+
+\subsection{The square test}
+
+\begin{proof}[Proof of the first bound]
+Test $[x,x^g]^2$. A nonidentity value followed by a bracket with an
+original generator costs $2(8+1)=18$ by \eqref{pairdiff}. We show
+that if all the tests vanish, two derived steps suffice.
+
+Let $J\le F\rtimes A_4$ be a local image with $J''\ne1$. Its top
+projection must be $A_4$, since all proper subgroups of $A_4$ are
+abelian. We claim that each $x\in J$ with three-cycle top has a
+conjugate $y$ in $J$ with $[x,y]^2\ne1$. First choose $y$ with a
+different fixed point on top. Then $w=[x,y]$ has nonidentity top in $R$.
+
+If $J\cap F\le\ang{\one}$, then $J'$ lies over $R$ with central
+kernel of order at most two. Within $J'$ the lifts of any one
+nonzero element of $R$ have the same square. Conjugation permutes the
+three nonzero elements transitively and fixes the constant vectors.
+If all squares vanished, $J'$ would have exponent two and be abelian.
+Thus $w^2=(1,1,1,1)$.
+
+If $J\cap F$ is nonconstant it contains $U$. The orbit of a vector of
+weight two spans $U$, and the differences of orbit vectors of weight
+one or three also span $U$. We vary $y$ to $y^b$ with $b\in U$.
+Here is the change in the commutator power, in a form we will use
+again. On an abelian normal module write $y^b=ya$ with
+$a=(1-y^{-1})b$. The right increment in $[x,ya]$ relative to $w$
+is $(1-y^{-1}x^{-1}y)a$. In the $k$-th power we sum its translates
+by $1,w^{-1},\ldots,w^{1-k}$. Since $y^{-1}x^{-1}y=w^{-1}x^{-1}$,
+if $w^k$ acts trivially on the module the resulting increment is
+\[
+              \left(\sum_{j=0}^{k-1}w^{-j}\right)
+                     (1-x^{-1})(1-y^{-1})b .
+\]
+For $k=2$ the image on $U$ is precisely $\ang{\one}$. To check this,
+only the top permutations matter. Relabel them as $(123)$ and either
+$(124)$ or $(142)$ and apply the three factors to the six vectors
+of weight two. In both cases the image contains the nonzero constant,
+and containment follows from \eqref{pairdiff}. Varying $b$ therefore
+gives the desired conjugate.
+
+Some original generator must have three-cycle top if the top is $A_4$.
+The claim and Lemma~\ref{transport} would then give a surviving square
+in $Q$. Thus in the negative case $J''=1$ at every entrance, as required.
+\end{proof}
+
+\subsection{Two consecutive four-point actions}
+
+\begin{proof}[Proof of the second bound in Lemma~\ref{fours}]
+Use \eqref{test} with $e=4$, at weight $16$. Suppose all tests vanish.
+By Lemma~\ref{negative} the sign kernel in the image $J$ on the head
+and the four signs is central. If $J''=1$ at every entrance, apply
+$\D$ twice. Otherwise at some vertex the top is $A_4$ and the central
+kernel consists of constant vectors by transitivity. As above choose
+an original generator $x$ with three-cycle top and a conjugate $y$
+with a different fixed point. Then
+\begin{equation}\label{odd}
+ \begin{gathered}
+       w=[x,y]\text{ induces a double transposition on top},\\
+       w^2\text{ has odd sign at all four positions}.
+ \end{gathered}
+\end{equation}
+
+\smallskip
+\noindent\emph{Recovering the four Klein groups.}
+The second derived group can survive in a central extension of $A_4$.
+To rule this out we return to the full two-level image $H$ of $N$
+at the chosen vertex, and take $x,y,w$ there with the prescribed
+conjugacy. Let $B$ be the kernel on top. Each projection of $B$ is
+$S_4$, by normality in the primitive child group and the odd element
+in \eqref{odd}. Indeed the primitive child group contains $A_4$, and
+no proper normal subgroup of $S_4$ contains an odd element.
+
+Modulo $R^4$, the module $W\le\F_3^4$ of \secref{terminal} projects
+onto every coordinate. Its four coordinate functionals $\chi_i$ are
+pairwise nonproportional. Proportionality is an invariant equivalence
+relation for the primitive top $A_4$, since the action is by signed
+permutations. If all four were proportional, $W$ would be a line and
+$w^2$ would act on it as $-1$. The square of an invertible operator
+on a line over $\F_3$ is the identity.
+
+Now $B''\le R^4$ projects onto every $R$, since $S_4''=R$. On these
+four binary planes the preimage of $W$ in $B$ acts through $W$, by
+the four cyclic actions of order three. Average over $\ker\chi_i$.
+This group has odd order and acts trivially in plane $i$. On each
+other plane it induces the full cyclic group of order three by
+nonproportionality, so the fixed space there is zero. The averaging
+operator preserves $B''$ and isolates plane $i$. Consequently
+$B''=R^4$. This recovers exactly the independent variations needed
+below, even if the extension does not split.
+
+\smallskip
+\noindent\emph{Varying the fourth power.}
+Put $M=R^4$ and replace $y$ by $y^b$ for $b\in M$. All these choices
+are conjugates of $x$ and can be lifted locally. Failure of the test
+gives $w^4=1$ in $H$ and, by the increment formula,
+\begin{equation}\label{variation}
+           (1+w+w^2+w^3)(1-x^{-1})(1-y^{-1})M=0 .
+\end{equation}
+On a pair of coordinates exchanged by $w$, the action of $w^2$ on each
+plane is a nonidentity involution in $\GL_2(2)$ by \eqref{odd}. Thus
+$1+w^2$ has rank one there. The two image lines are interchanged by
+$w$, and $w^2$ fixes them pointwise. Hence $(1+w)(1+w^2)$ on the
+pair has rank one, with the same nonzero image from either plane.
+Any nonzero row on this pair is supported on both positions.
+
+Let $s,t$ be the top permutations of $x,y$, and take the pair $P$
+of the top of $w$ containing the fixed point of $s$. Right
+multiplication of such a row by $1-x^{-1}$ gives a support containing
+$P\mathbin{\triangle}sP$ and contained in $P\cup sP$. The only optional
+position is the fixed point of $s$. For $s=(123)$ the compulsory
+positions are $\{1,3\}$ if $t=(124)$ and $\{2,3\}$ if $t=(142)$.
+These exhaust the cases up to relabeling. The support contains the
+fixed point of $t$ and at least one, but fewer than three, of its
+moved points. It cannot be $t$-invariant. Multiplication by $1-y^{-1}$
+therefore gives a nonzero row, contradicting \eqref{variation}.
+\end{proof}
+
+\subsection{Intervening binary levels}
+
+For $1\le b\le7$ followed by a terminal sign, use \eqref{test} with
+$e=2^{b+2}$, since the top derived group is contained in $R$.
+In the negative case clear the first four and the first binary by
+the weight-$18$ bound, then the other binaries by $\D$. The terminal
+signs are central by Lemma~\ref{negative}. A bracket with an original
+generator finishes, giving the bound
+\begin{equation}\label{fourbinary}
+       \max\{16\cdot2^b,\ 2(18\cdot4^{b-1}+1)\}\le16\cdot4^b .
+\end{equation}
+If no sign is needed, two derived steps clear the head alone at weight
+$16$.
+
+
+\section{Nine-point levels}\label{nine}
+
+The four lines in $\F_3^2$ give a map $\GL_2(3)\to S_4$ with kernel
+$Z=\{\pm I\}$, as is seen by fixing the axes and their sum. Since the
+group has order $48$, the projective image is $S_4$, and $\SL_2(3)$
+maps onto $A_4$. This identifies the sign with the determinant. The
+preimage of $R$ is
+\[
+ P_8=\{\pm I,\pm i,\pm j,\pm ij\},\qquad
+ i=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\quad
+ j=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+Indeed $i^2=j^2=-I$, $ij=-ji$, and the nonscalar projective
+involutions so obtained have no fixed line. This gives the quaternion
+group with unique involution $-I$. Since $\SL_2(3)/P_8$ has order
+three, this also proves the plane bound used in \secref{structure}.
+
+The incoming sign puts the head in $A=T_0\rtimes\SL_2(3)$, where
+$T_0=\F_3^2$. Write $P=T_0\rtimes P_8$ and $C_1=T_0\rtimes Z$.
+Then $A'\le P$ and $A$ has exponent dividing $12$. In fact the
+possible linear orders are $1,2,3,4,6$. A linear part with no eigenvalue
+one gives an affine map with a unique fixed point. For a unipotent
+$1+u$ with $u^2=0$, the sum of its zeroth, first and second powers
+vanishes, so the affine cube is trivial.
+
+The image $K$ of $N$ on the head is normal in the ambient primitive
+group. Either $K\le P$ or $K=A$. Indeed a nontrivial $K$ contains
+$T_0$. In type $9_p$ the even part of the projective image lies in
+$R$. In type $9_f$, if the projective image of $K$ contains a three-cycle,
+normality in $A_4$ or $S_4$ makes it all of $A_4$. A lift of a double
+transposition squares to $-I$, so the full determinant-one group occurs.
+By transport the same alternative holds at all entrance vertices.
+
+\subsection{The head and constant signs}\label{ninehead}
+
+In the general even case the head alone costs at most $72$. For
+$x,y\in X$, the word $u=[x,y]^2$ has scalar linear part at every vertex.
+If some $u\ne1$ in $Q$, a bracket with an original generator gives a
+nonidentity word with trivial linear part at weight $18$. One $\D$
+clears the translations. If all $u=1$, each generator commutator has
+scalar linear part by the unique involution in $P_8$. Thus $\D(N)$
+maps into $C_1$, and three derived steps in total cost $64$.
+
+When $K\le P$, the head costs at most $24$. If some $x^2\ne1$, take
+$[x^2,z]\ne1$ at weight six to kill the linear part and use $\D$.
+Otherwise all linear images of generators are scalar and two derived
+steps suffice. When $K\le C_1$, the cost is $16$ directly.
+
+Unless we have stopped in $V$, all these procedures end inside $N'$.
+Hence if the kernel on the head has only constant sign vectors on the
+nine children, the same procedures kill those signs as well. Their
+sum is a homomorphism and detects constants because nine is odd.
+
+\subsection{Nonconstant sign kernels}\label{nonconstant}
+
+The sign can be the next binary action or one of the terminal signs
+of \secref{signs}. In the local image in $\F_2^9\rtimes A$ denote
+the base kernel by $S$. It is invariant under the ambient top action.
+Assume that $S$ is nonconstant. If $K=1$ a single $\D$ clears the signs,
+so suppose $K$ contains $T_0$.
+
+For each direction $D\le T_0$ of dimension one let $E_D$ be the
+two-dimensional binary space of functions on the three cosets of $D$
+with sum zero, pulled back to the nine points. Then
+\[
+                 \F_2^9=\ang{\one}\oplus\bigoplus_D E_D .
+\]
+Indeed, averaging over $T_0$ isolates constants. The sum of the
+translation operators in $D$ is the identity on $E_D$ and kills the
+other three planes, since their cosets are traversed once each.
+These projections and the dimension count prove the decomposition.
+Each $E_D$ is irreducible for translations, since a cyclic shift on
+three letters fixes no nonzero even vector. Thus $S$ is a sum of a
+selection of these five spaces. If $K=A$, transitivity on directions
+forces $S$ to contain the full augmentation space of even vectors.
+
+When the next degree is $3,4$ or $9_f$, the terminal action reduces
+to $S_3$. In this case the translation module $W$ of \secref{terminal}
+is all of $\F_3^9$. The nine coordinate characters on $S$ are distinct
+because equality of characters gives a block system for the primitive
+\emph{ambient} group, and $S$ is nonconstant. The base kernel acts on
+$W$ through $S$ and every coordinate projection of $W$ is onto.
+For the character $\chi_i$ at position $i$, the operator
+$|S|^{-1}\sum_{s\in S}\chi_i(s)s$ isolates that coordinate. Indeed
+the sum of the product of two different characters vanishes by pairing
+terms with an element distinguishing them. This proves the assertion
+without any independence hypothesis on the original image.
+
+\subsection{Cycles of lengths four and six}\label{cycles}
+
+We need a product with a long cycle whose sign can be varied by
+conjugation. The condition on the support in the following lemma
+allows this variation.
+
+\begin{lemma}\label{cyclelemma}
+Let $a\in A\setminus P$ and $k\in\{4,6\}$. There is an $A$-conjugate
+$c$ of $a$ or $a^{-1}$ such that $d=ac$ has order $k$ and has a
+$k$-cycle with support $I$ satisfying $cI\ne I$.
+\end{lemma}
+
+\begin{proof}
+The linear part of $a$ has projective order three. In a suitable basis
+it is $\varepsilon U$, where $\varepsilon=\pm1$ and
+\[
+ U=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ h=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ L=h^{-1}Uh=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\]
+Indeed the repeated eigenvalue is $\pm1$ and the matrix is nonscalar.
+A change of basis preserves the determinant-one group. Use $h$ as a
+linear conjugator in these coordinates. Take $c=(a^{-1})^h$ for
+$k=4$ and $c=a^h$ for $k=6$. The two possible linear parts of $d$ are
+\[
+        UL^{-1}=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+        UL=\begin{pmatrix}0&1\\-1&1\end{pmatrix},
+\]
+respectively. The first squares to $-I$, the second cubes to $-I$,
+and neither has eigenvalue one. Thus $d$ has a unique fixed point and
+we can describe its cycles relative to that point.
+
+In the first case the eight other points form two four-cycles. If $c$
+preserved both supports, it would fix the remaining point. Each support
+consists of the nonzero vectors on two lines through that point.
+The projective action of $c$ is a three-cycle and cannot preserve a
+two-element set of directions. In the second case the $-1$-eigenline
+of $UL$ consists of the fixed point and a two-cycle. The remaining
+six points form one cycle, since the square fixes only the eigenline
+and the cube fixes only the origin. The linear part of $c$ preserves
+only the direction spanned by $(0,1)$, which is not the eigenline of
+$UL$. Hence it cannot preserve the complement of the six-cycle.
+\end{proof}
+
+Assume now $K=A$. Some original generator $x$ must induce
+$a\in A\setminus P$. Lift the conjugator in Lemma~\ref{cyclelemma} to
+obtain $y$ conjugate to $x$ or $x^{-1}$ inducing $c$. Replace $y$ by
+$y^s$ with $s$ lifting a sign vector $v\in S$. In the signed permutation
+image the product $xy$ changes on the right by $(1-c^{-1})v$.
+The parity along $I$ therefore changes by
+\begin{equation}\label{parity}
+                         \sum_{j\in I\triangle cI}v_j .
+\end{equation}
+This functional is nonzero on the augmentation space since the support
+is nonempty, even and smaller than nine.
+
+\paragraph{A word fixing the head.}
+For $k=4$ arrange odd parity. Then $(xy)^{12}$ has nonzero sign on
+$I$, since $12/4$ is odd. It fixes the head at every entrance because
+$A$ has exponent dividing $12$. This costs $24$ and works with any
+following sign.
+
+\paragraph{A word fixing the head and the signs.}
+For $k=6$ arrange even parity. With a successor of type $3,4$ or
+$9_f$, conjugate the adjusted $y$ once more by a lift of
+$b\in W=\F_3^9$. This preserves the signed action. The right increment
+in $(xy)^{24}$ is
+\[
+                      \sum_{j=0}^{23}(xy)^{-j}(1-y^{-1})b .
+\]
+For $i\in I$ the row $e_i^*\sum_{j=0}^{23}(xy)^{-j}$ is $24/6=4$
+times a signed row supported on $I$, since the cycle has even parity.
+It is nonzero in characteristic three. Right multiplication by
+$1-y^{-1}$ cannot annihilate it because $cI\ne I$. Some choice of
+$b$, possibly zero, therefore gives a nonidentity test. At every
+vertex the twelfth power fixes the head, and squaring kills the signs.
+The weight is $48$. All changes to $y$ amount to a single local
+conjugation of $x^{\pm1}$.
+
+
+\subsection{The quaternion case and the resulting bounds}\label{quaternion}
+
+Suppose $K\le P$ and $K\not\le C_1$. Choose a generator $x$ with
+affine action $a$ whose linear part has order four. Its square is
+$-I$ and it has no invariant direction over $\F_3$, so it interchanges
+the planes $E_D$ in pairs. On any nonconstant invariant $S$ the sum
+$1+a+a^2+a^3$ is nonzero. Indeed $a^2$ acts on the three cosets of
+$D$ by an affine inversion, a nontrivial transposition. Choose
+$v\in E_D\subset S$ with $(1+a^2)v\ne0$. This vector and its
+$a$-translate lie in different planes.
+
+For an arbitrary following sign let $g$ lift $v$ in the signed image.
+There $[x^2,x^g]$ is a pure sign with value
+\[
+       (1-a^{-2})(1-a^{-1})v=(1+a+a^2+a^3)v\ne0 .
+\]
+At every entrance the linear part of $x^2$ is scalar, so the commutator
+has trivial linear part on the head. Its cube clears the translations
+and retains the selected nonzero sign. A final $\D$ kills the signs
+at total weight $3\cdot6\cdot4=72$.
+
+For a following $3,4$ or $9_f$ use a shorter word. Choose $D$ with
+$E_D\le S$ and conjugate $a^{-1}$ by a translation to obtain $c$
+such that $ac$ is a nonzero translation in $D$. This is possible
+because the linear part of $a$ minus the identity is invertible.
+Each cycle $I$ of $ac$ is a coset of $D$. The line $cI$ has another
+direction and meets each coset of $D$ once. Thus on $E_D$ the
+functional \eqref{parity} is just evaluation on $I$. Arrange even
+parity and repeat the coordinate-row argument with $24/3=8\ne0$
+modulo three. The weight is $48$.
+
+When $K\le C_1$ use $\D$ followed by \eqref{elementcost} on translations,
+at weight at most $32$ with a sign. For $K\le P$ constant signs
+were already covered at weight $24$. Combining the cases, with the
+incoming determinant sign even, gives the following bounds.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Type & Head alone & With sign at $3,4,9_f$ & With sign at $9_p$\\
+\midrule
+$9_f$ & 72 & 72 & 96\\
+$9_p$ & 24 & 48 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entry $96$ uses the weight-$24$ word at cycle length four and then
+$\D$ when $K=A$ and the sign kernel is nonconstant.
+
+If $b\ge1$ binary levels precede a required sign, inspect the first
+binary as a sign vector. For constant vectors the procedures of
+\secref{ninehead} kill this binary. Spend $4^{b-1}$ on the rest and
+$4$ on the next sign. Otherwise the head alone costs at most $24$
+by the four-cycle test or the quaternion bound. Use $b-1$ derived
+steps and then $\T$ for the last binary and its two child signs, whose
+group lies in $C_2^2\rtimes C_2$. The two bounds are
+\begin{equation}\label{ninebinary}
+          c\,4^b\quad\text{or}\quad 240\cdot4^{b-1},
+              \qquad c=72\ \text{or}\ 24 ,
+\end{equation}
+where $c$ is the head cost for the given type.
+
+
+\section{The remaining small degrees}\label{small}
+
+For the following degrees let $m_q$ bound the weight needed to reduce
+the head to its elementary abelian translations. One must still pay
+$4$ for the head alone, or at most $8\cdot4^b$ for the head, the binary
+levels and the next sign by \eqref{elementcost}.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$q$ & 5 & 7 & 16 & 25 & 27 & 49 & 64 & 81 & 125\\
+\midrule
+$m_q$ & 4 & 4 & 32 & 72 & 64 & 72 & 480 & 640 & 1024\\
+\bottomrule
+\end{tabular}
+\end{center}
+The linear groups at five and seven are cyclic. At $27$ and $125$
+the dimension-three entries of \secref{degrees} give $4^3$ and $4^5$.
+In all the cases below a successful word need only survive in $Q$,
+even if its linear image is already trivial.
+
+\paragraph{Degree 16.}
+In primitive linear dimension four over $\F_2$ the family of
+\secref{structure} is empty. Otherwise there are two planes and the
+linear group lies in $S_3\wr S_2$, with normal subgroup $C_3^2$ and
+quotient $C_2^2\rtimes C_2$ of order eight. If some generator square
+survives, its normal closure maps into $S_3^2$, so two more derived steps
+give weight $32$. Otherwise the generators are involutions or identities.
+The words $[x,x^g]^2$ map into $C_3^2$ since commutators in the order-eight
+quotient square to one. A success followed by $\D$ costs $32$.
+
+If all these tests vanish, intersect the current local linear image
+with $C_3^2$. On this intersection the calculation in Lemma~\ref{negative}
+gives $(1-X_0)^2=0$ for each generator. As $X_0^2=1$ in characteristic
+three, the intersection is central. The local image is the product
+of this central $3$-group and a Sylow $2$-subgroup. All involutions lie
+in the latter, so the intersection is trivial. The image embeds in the
+order-eight quotient and two derived steps suffice.
+
+\paragraph{Degrees 25 and 49.}
+In dimension two an imprimitive group or a primitive group with
+empty family is metabelian. Otherwise $e=1,u=2,m=1$ in
+\secref{structure}. Modulo the scalar group $A$, the group $B/A$ is
+elementary abelian of order four and the quotient by $B$ embeds in
+$S_3$. Apply $\D$ once. The commutators of the new generators now have
+linear parts in $B$, with determinant one and scalar square. If any
+commutator square survives, a bracket with a current generator kills
+the scalar linear part at weight $18$. Otherwise the commutators have
+scalar linear parts, since an involution of determinant one in an
+odd-characteristic plane is scalar. Two further derived steps then
+suffice. The bound is $4\cdot18=72$.
+
+\subsection{A common estimate in dimension two over the ternary field}\label{glthree}
+
+For images in $\GL_2(3)$ the following procedure costs at most $48$.
+If a generator square survives, its normal closure maps into
+$\SL_2(3)$. Apply $\D$ to reach $P_8$. A surviving generator square
+there has central linear image, so a bracket clears the linear part
+at weight six. If all squares vanish the linear images are scalar
+and $\D$ suffices. The total is at most $2\cdot4\cdot6=48$.
+
+If all initial generator squares vanish, the linear generators project
+to transpositions or identities in $S_4$, since the lifts of double
+transpositions have order four. At a full projective image choose a
+generator $x$ projecting to a transposition and conjugate it to $y$
+projecting to a disjoint transposition. There $(xy)^2$ maps to $-I$,
+so $(xy)^6$ does too. Everywhere else the projective product has order
+$1,2$ or $3$, so this sixth power is scalar. A bracket with an original
+generator gives total weight $2(12+1)=26$.
+
+If all projective images are proper, the linear images generated in
+this way are metabelian. A proper subgroup of $S_4$ lies in a point
+stabilizer, a pairing stabilizer or $A_4$. Indeed a transitive proper
+subgroup outside $A_4$ has order four or eight, and its action on
+the three pairings fixes one. In the first two cases the projective
+derived group is cyclic, whose preimage under a central quotient is
+abelian. In the last case all allowed projective generators are trivial.
+This proves the estimate.
+
+\paragraph{Degree 64.}
+In dimension six over $\F_2$ the imprimitive cases have derived length
+at most four, using blocks of dimension two or three. For a nonempty
+primitive family the divisibilities force $e=2,u=3,m=1$, and there is
+only one plane by joint divisibility. The quotient by $B$ embeds in
+$\GL_2(3)$. Indeed, an element acting trivially on $B/A$ fixes each
+commutator value, including an element of order three. This excludes
+the nonidentity automorphism of $\F_4$, so the kernel lies in $C_*$
+and equals $B$. Apply the weight-$48$ procedure and then $\T$ since
+$B$ has class at most two, giving $480$.
+
+\paragraph{Degree 81.}
+In primitive dimension four over $\F_3$ the quotient by $B$ has derived
+length at most three. For $e=1$ use the characteristic-two bounds
+$2$ and $3$ on the possible planes and four-dimensional spaces.
+For $e>1$ only planes can occur and the field quotient adds at most
+one. Thus $\D^3$ followed by $\T$ costs at most $640$. An empty family
+gives a metabelian image. With four lines the derived length is at
+most $1+3=4$. With two planes apply $\D$ for the swap, after which
+the two linear coordinates are genuine projections. The procedure
+of \secref{glthree} then gives total weight $4\cdot48$.
+
+\subsection{Degree 8}\label{eight}
+
+The linear group lies in $\F_8^\times\rtimes C_3$. The family is empty
+and $e=1$ would give the trivial group. One $\D$ leaves the action in
+$\F_2^3\rtimes C_7$. Two more give weight $64$.
+
+For a terminal sign after $0\le b\le7$ binaries, use \eqref{test} after the first
+$\D$ with $e=2^{b+2}$. The head commutator is a translation, so the
+test clears the segment and the terminal signs. In the negative case
+the remaining segment has order prime to three. Lemma~\ref{negative}
+makes the sign kernel trivial, and two derived steps followed by $b$
+more suffice. The weight is at most
+$4\max\{16\cdot2^b,16\cdot4^b\}=64\cdot4^b$.
+
+
+\section{Combining the bounds}\label{budget}
+
+Group each nonbinary degree $q$ with the $b\ge0$ consecutive binary
+degrees immediately after it. At entry to $3,4,9_f,9_p$ we require an
+even action. At five we distinguish unrestricted entry, denoted $5$,
+from entry with only translations remaining, denoted $5_t$. To each
+entry type assign the factor
+\begin{equation}\label{potential}
+ \begin{aligned}
+    \rho(3)=\rho(9_f)&=9/8, & \rho(9_p)&=4/3,\\
+    \rho(5)&=25/32, & \rho(5_t)&=1 .
+ \end{aligned}
+\end{equation}
+Use $\rho=1$ for every other entry and at the end. The intended bound
+at an entrance with $m$ vertices is proportional to $m^2\rho(i)$.
+Thus entry to a $9_p$ may be more expensive because its subsequent
+action is cheaper. Entry to an unrestricted five must be cheaper since
+its subsequent sign may cost $32$.
+
+A segment starting in type $i$ consumes a factor $q2^b$ in the number
+of vertices and prepares the next entry $j$. We show that the weight
+$w(i,b,j)$ can be taken to satisfy
+\begin{equation}\label{transition}
+                 \rho(i)w(i,b,j)\le q^2\,4^b\,\rho(j).
+\end{equation}
+The degree of $j$ is still available for the following step.
+For a bracket with an earlier generator after steps of product $a$,
+the current numerical length bound is at least $aL$ if the earlier
+bound was $L$. Thus we charge the bracket weight $2+2/a$, giving
+$2(a+1)$ overall, even with the corrections in \eqref{cost}.
+
+\subsection{No sign required at the next entry}
+
+The bounds $c(i)$ for clearing just the head are
+\[
+\begin{array}{c|rrrrrr}
+ i&3&4&8&9_f&9_p&5_t\\ \hline
+ c(i)&4&16&64&72&24&4
+\end{array}
+\]
+For the table in \secref{small} put $c(q)=4m_q$, and outside
+\eqref{exceptions} use $q^2/4$. In every case $\rho(i)c(i)\le q^2$.
+Appending $b$ derived steps proves \eqref{transition} except possibly
+when $j=5$. The stronger inequality $\rho(i)c(i)\le25q^2/32$ holds
+except at $4,8,9_f$.
+
+For these three exceptions and $b\le7$ apply \secref{five}.
+At eight we first take one derived step. The remaining segment has
+order prime to five in all three cases. The derived head image has
+exponent dividing $2,2,12$, respectively, so use these exponents
+multiplied by $2^b$ in \eqref{test}. Success costs $8,32,48$ times
+$2^b$, respectively, including the initial step at eight. Each fits
+the allowance for $5$. On failure the ordinary procedure suffices
+because the next entry is then $5_t$.
+
+\subsection{A sign required after at most seven binary levels}
+
+Outside \eqref{exceptions} spend the factor of four saved on the head
+on a final $\D$ after the binaries. For the table in \secref{small}
+the weight is at most $8m_q4^b$, with $m_{5_t}=1$. Indeed
+$\rho(i)8m_q\le q^2$ in all these cases, with equality at $5$ and
+$16$. At three apply \eqref{elementcost} directly, since the top is
+already cyclic of order dividing three and $(9/8)8=9$. At eight use
+\secref{eight}.
+
+For the remaining heads and $b=0$, \secrefs{four}{nine} give the
+following weights. Each column indicates the entry being prepared.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Current entry & $3$ & $4$ & $9_f$ & $9_p$\\
+\midrule
+$4$   & 18 & 16 & 18 & 18\\
+$9_f$ & 72 & 72 & 72 & 96\\
+$9_p$ & 48 & 48 & 48 & 72\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry satisfies \eqref{transition}. In particular
+$18=16\cdot9/8$ and $(9/8)96=81\cdot4/3$. For $1\le b\le7$
+use \eqref{fourbinary} at four. At nine the first alternative in
+\eqref{ninebinary} fits because $\rho(i)c(i)\le81$, and the second
+because $(4/3)240\le81\cdot4$.
+
+\subsection{Long binary stretches}
+
+For $b\ge8$ take the ordinary head cost, use $\T$ on four successive
+pairs of binaries and $\D$ on each remaining binary. Even paying
+a further $4$ to impose a sign costs only $4(10/16)^4<1$ times the
+ordinary bound. If an unrestricted five follows, omit that final
+factor and use $(10/16)^4<25/32$. Thus long binary stretches require
+no conjugators in large actions.
+
+
+\subsection{Uniformity and the basis bound}
+
+\begin{proof}[Proof of Theorem~\ref{basis}]
+Use $\D$ on leading binary levels and one additional $\D$ if the
+first nonbinary degree needs an incoming sign. A factor of eight
+covers initialization, including the smaller allowance for a five.
+For an entirely binary tree, the ordinary derived steps already
+cost at most $t^2$. The empty tree costs one.
+
+Multiplication of \eqref{transition} gives total weight $O(t^2)$ for
+the permutation action. We also need control of the additive costs
+in \eqref{cost}. Increase the last weight of each completed segment,
+if necessary, to make its product exactly $q^2 4^b\rho(j)/\rho(i)$.
+At each subsequent entrance the cumulative numerical product is then
+bounded above and below by fixed positive multiples of $m^2$, by
+telescoping and $25/32\le\rho\le4/3$. A premature stop never exceeds
+the full bound.
+
+Local conjugators are used only on a head of degree at most $125$,
+at most seven binary levels and at most one further level of bounded
+degree. For example, the order of each full image is bounded by
+\[
+                       B_*=(125!)^{1+125(2^8-1)}
+\]
+by counting internal vertices. At each such entrance only a bounded
+number of steps need local lifts. By Lemma~\ref{transport} the
+corresponding additive costs $b_i$ are $O(m)$. Thus $\sum_i b_i/P_i$
+in \eqref{cost} is bounded by an absolute constant times the sum of
+$1/m$ over the entrances. Their sizes at least double, so this sum
+is bounded independently of the tree.
+
+Once the permutation action is cleared, the remaining image modulo
+$V$ embeds in $J^t$. Now $\dd(J)$ derived steps cost $O(\ell^2)$ by
+\eqref{linearbound}, with no local conjugators. The surviving nonidentity
+normal subgroup lies in $V$ and therefore equals $V$. Including the
+case of an early stop by Lemma~\ref{closure}, its generators have
+length $O_C(t^2\ell^2)=O_C(r^2)$ by \eqref{cost}. Choose a basis among
+them. Its binary products are distinct over every prime field, and
+$r\lceil Kr^2\rceil\le(K+1)r^3$. This proves \eqref{count}.
+\end{proof}
+
+\section{Passage to infinite groups}\label{infinite}
+
+We give the bounded-rank reduction to make explicit where the classical
+growth theorems enter. It follows Wilson's chief-factor method
+\cite{Wilson05} in the form developed in \cite[\S2]{EM}.
+
+First, a finitely generated residually nilpotent group whose logarithmic
+growth is $o(\sqrt n)$ is virtually nilpotent. We use the polynomial
+growth conclusion of \cite[Theorem~5.3]{Gap} and Gromov's theorem
+\cite{Gromov}. The former combines Grigorchuk's work for residually
+finite $p$-groups \cite{Graded} with the linearity criterion of
+Lubotzky and Mann \cite[Lemma~1.7]{LM} for residually nilpotent
+groups with analytic pro-$p$ completions. For related criteria for
+$p$-adic analyticity in terms of subgroup counts and indices of power
+subgroups, see Shalev \cite{Shalev}. The growth function in our
+hypothesis counts elements in word balls.
+
+Second, by Milnor and Wolf \cite{Milnor,Wolf}, a finitely generated
+virtually soluble group of subexponential growth is virtually nilpotent.
+Both growth results will be used only in the bounded-rank case.
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+Choose $C$ as in Theorem~\ref{basis}, enlarging it at finitely many
+radii. Lemma~\ref{closure} and normal generation by simple commutators
+imply by induction that each fixed derived term of $G$ is finitely
+generated. Every soluble quotient therefore has a finite series with
+finitely generated abelian factors, refinable to a subnormal cyclic
+series.
+
+\smallskip
+\noindent\emph{Separation by finite soluble images.}
+A group with such a cyclic series is residually finite. Induct on its
+length, writing $M$ for the preceding normal subgroup with cyclic
+quotient. It is finitely generated by lifting along the series. Elements
+outside $M$ survive in finite cyclic quotients. For a nonidentity
+element in $M$ choose a finite-index subgroup missing it by induction,
+then intersect all subgroups of that index in $M$. There are only
+finitely many by the coset actions of a finitely generated group.
+The intersection is characteristic of finite index in $M$. Modulo it
+we have a finite-by-cyclic group. If the cyclic quotient is finite we
+are done. Otherwise the subgroup generated by a lift of its generator
+has finite index and meets the finite kernel trivially. Its normal
+core has the same exclusion property. This proves residual finiteness.
+If $G$ is residually soluble, its finite soluble images therefore
+separate its elements.
+
+\smallskip
+\noindent\emph{The unbounded-rank case.}
+If the ranks in Theorem~\ref{basis} are unbounded, \eqref{count} gives
+\[
+      n_r=\lceil(K+1)r^3\rceil,\qquad
+      \frac{\log\gamma(n_r)}{n_r^{1/3}}
+          \ge \frac{\log 2}{(K+2)^{1/3}} ,
+\]
+contrary to the hypothesis.
+
+\smallskip
+\noindent\emph{The bounded-rank case.}
+Let $b_0\ge1$ bound these ranks, including in all further quotients.
+For $k=\lceil2+3\log_2 b_0\rceil$, \eqref{induction} applied to
+conjugation implies that $\D^k(F)$ centralizes every self-centralizing
+minimal normal subgroup in each finite soluble image $F$.
+
+In fact $\D^k(F)$ is nilpotent. Otherwise choose $F$ of smallest
+order for which $L=\D^k(F)$ is not nilpotent. Its image modulo every
+nonidentity normal subgroup is nilpotent. Two distinct minimal normal
+subgroups would embed $L$ in a product of two nilpotent groups.
+Thus there is a unique minimal normal subgroup $B$, contained in $L$.
+
+If $B$ lies in every maximal subgroup of $F$, take any Sylow subgroup
+$P$ of $L$. The image $PB/B$ is the unique Sylow subgroup for its
+prime in $L/B$, so $PB$ is normal in $F$. Conjugacy of Sylow subgroups
+in $PB$ gives $F=N_F(P)B$, forcing $N_F(P)=F$. Thus $L$ is nilpotent.
+Otherwise choose a maximal subgroup $M$ missing $B$. We have $F=BM$,
+and $B\cap M$ is normalized by $M$ and by the abelian group $B$.
+Minimality gives $B\cap M=1$. Also $C_M(B)$ is normal in $F$ and
+disjoint from $B$, hence trivial. Therefore $C_F(B)=B$, implying
+$L\le B$, again a contradiction.
+
+It follows that $\D^k(G)$ is finitely generated and residually
+nilpotent. Spelling its generators in $G$ bounds its growth after
+a fixed linear change of radius. The first classical result gives
+virtual nilpotence. Intersecting all subgroups of the same index as a
+nilpotent subgroup of finite index gives a characteristic nilpotent
+subgroup of finite index in $\D^k(G)$. Modulo this subgroup $G$ is
+finite-by-soluble. The centralizer of the finite normal kernel has finite
+index, meets the kernel in an abelian group and has soluble image.
+It is soluble. Lifting gives virtual solubility of $G$, and the
+Milnor--Wolf theorem finishes this case.
+
+\smallskip
+\noindent\emph{The perfect normal subgroup obstruction.}
+For the additional assertion put $L=\bigcap_{j\ge0}\D^j(G)$. Then
+$G/L$ is residually soluble, so it is virtually nilpotent by what we
+just proved. Take a nilpotent normal subgroup of index $a$ and class
+$c$ in $G/L$, passing to a core if necessary. The soluble images of
+$G/L$ have derived length at most $c+\lfloor\log_2 a\rfloor$, by
+considering the nilpotent image and then the remaining finite soluble
+quotient. Since $G/L$ embeds in a product of its soluble images, it
+has the same bound. Thus $L$ equals a fixed derived term and its
+successor. It is finitely generated and perfect, hence finite by
+hypothesis. Intersect $C_G(L)$ with the preimage of the nilpotent
+subgroup just chosen. This intersection has finite index and is a
+central extension of a nilpotent group, so it is nilpotent.
+\end{proof}
+
+
+\section{Testing cubes on a word ball}\label{cubes}
+
+The preceding proof uses powers of particular words. In general the
+powers of the generators need not generate the power subgroup. The
+following independent result quantifies this issue for cubes. For
+groups already known to have exponent three, the class bound is
+classical \cite{Levi}. Here the hypothesis is imposed only on a ball.
+
+\begin{proposition}\label{cubeprop}
+Let $Y$ be a symmetric generating set of a group. If every word of
+length at most four in $Y$ has cube one, the group has exponent
+dividing three and nilpotency class at most three. Radius three does
+not imply the exponent assertion, even for finite $3$-groups.
+\end{proposition}
+
+\begin{proof}
+We first prove the class bound on subgroups generated by four letters.
+During this argument it is important to keep the total lengths of the
+inputs in the cube relations under control. We write $\gamma_j$ for
+the lower central series in this section.
+
+\smallskip
+\noindent\emph{Pairs and triples.}
+Suppose $a^3=b^3=(ab)^3=(a^{-1}b)^3=1$. Expanding the last two cubes
+gives
+\[
+                  b^{a^2}b^a b=b^a b^{a^2}b=1 .
+\]
+Thus the three conjugates $b,b^a,b^{a^2}$ commute and have product
+one. The element $[b,a]=b^{-1}b^a$ commutes with $b$ and is fixed by
+$a$ by the product relation and the cubes. Collecting powers gives at
+most $27$ elements, all of cube one. In particular $[a,a^v]=1$
+whenever $|a|+|v|\le4$.
+
+For words $a,b,c$ of total length at most four put $X=[a,c]$ and
+$Y_0=[b,c]$. The element
+\[
+                   X^b=(a^{-1})^b a^{cb}=(c^{-1})^{ab}c^b
+\]
+commutes with both $a$ and $c$, using the pair rule on the first
+expression for $a$ and on the second for $c$. The same argument
+allows interchanged or inverted inputs. Since $[ab,c]=X^bY_0$
+commutes with $ab$, conjugation by $(ab)^{-1}$ gives
+$X^bY_0=X Y_0^{a^{-1}}$. Hence
+\[
+                 [a,c,b]=X^{-1}X^b=Y_0^{a^{-1}}Y_0^{-1}
+\]
+commutes with $a,c$ by the first expression and with $b,c$ by the
+second. In particular $Y_0^{a^{-1}}$ commutes with $Y_0$. Thus the
+right side equals $[Y_0,a^{-1}]$ and, by the centrality just proved,
+equals $[Y_0,a]^{-1}$. Interchanging the first two inputs also inverts
+the triple bracket since $[a,c]^{-1}=[c,a]$. Triple brackets are
+therefore alternating and central in the subgroup on their three inputs.
+
+\smallskip
+\noindent\emph{Four letters.}
+Fix $a,b,c,d\in Y$. The bracket $[a,b,c,d]$ centralizes $a$, since
+its expansion uses conjugates of $a^{\pm1}$ by subwords of $bcd$.
+Cyclically permuting the first three inputs gives centralization of
+$b,c$ as well. This also works with inverses. Hence $[a,b,c]$ and
+its conjugates by $d^{\pm1}$ centralize $a,b,c$. Two triples sharing
+two letters commute. Indeed, up to inversion write the second as
+$[a,b,d]$ with shared letters $a,b$. The first centralizes both
+$[a,b]$ and $[a,b]^d$, the latter by conjugating back by $d^{-1}$.
+
+To treat the last input set $A_0=[a,c,d]$, $B_0=[a,c,b,d]$,
+$Z=[a,c,b]$ and $h=[b,c]$. Expanding the first slot gives
+\[
+        [ab,c,d]=\bigl(A_0^Z B_0\bigr)^h[b,c,d]
+                 =A_0^h B_0[b,c,d] .
+\]
+Here $A_0$ commutes with $Z$ and $B_0$ centralizes $b,c$. The left
+side centralizes $d$ by the triple assertion on $ab,c,d$. So does
+$A_0^h$, since $d^{h^{-1}}=d[h,d]$ by centrality of $[h,d]$ in
+$\ang{b,c,d}$ and $A_0$ commutes with both factors. The final triple
+centralizes $d$ as well. Thus $B_0$ centralizes $d$.
+
+Every simple fourth bracket in these letters or their inverses is
+therefore central in the subgroup on them. Repeated letters up to
+inversion give trivial fourth brackets by the pair or triple assertion.
+The subgroup has class at most four, since the simple left-normed
+brackets of weight $j$ normally generate $\gamma_j$. The latter fact
+follows inductively by factoring out those brackets to make the
+weight-$(j-1)$ generators central.
+
+\smallskip
+\noindent\emph{Collection on subsets of positions.}
+In a group of class at most four, suppose every subword on at most
+four positions of a given word has cube one, where a subword retains
+the selected positions in order. We claim that the whole word has
+cube one. Let $I$ vary over subsets of the positions. For each nonempty
+support $S$ let $f_S(g)$ take the value $g$ when $S\subseteq I$ and
+$1$ otherwise. The cube of the retained word is initially a product
+of such functions with singleton supports.
+
+Order supports by increasing cardinality, breaking ties arbitrarily.
+Collect the factors in that order, with values for $S$ in
+$\gamma_{|S|}$. Swapping factors with supports $S,T$ gives a correction
+on $S\cup T$ with value in
+$[\gamma_{|S|},\gamma_{|T|}]\le\gamma_{|S|+|T|}\le\gamma_{|S\cup T|}$.
+Move factors with the current support left, putting corrections to
+their right. A union with a later distinct support is later than the
+current support, so no new occurrence of the current support is
+created. After finitely many moves combine the equal supports and
+proceed. Supports of size greater than four have trivial values.
+Substituting $I=S$ in increasing order for the others shows that each
+collected value is trivial. This proves the claim.
+
+Applying collection to words in the chosen four letters and their
+inverses gives exponent dividing three on this subgroup. We can now
+use the triple assertion there on arbitrary elements.
+
+\smallskip
+\noindent\emph{Lowering the class.}
+In class at most four, fourth brackets are multilinear on the
+abelianization by the commutator identities. They are alternating in
+the first three variables. Taking $u=[a,b]$ and expanding
+$[u,cd,cd]=1$ gives $[a,b,c,d]=[a,b,d,c]^{-1}$. Hence the brackets
+are alternating in all four variables. In additive notation in
+$\gamma_4$, comparison of the conjugations of $u$ by $cd$ and
+$dc[c,d]$ gives
+\[
+          [[a,b],[c,d]]=[a,b,c,d]-[a,b,d,c]=2[a,b,c,d] .
+\]
+Exchanging the two pairs preserves the alternating fourth bracket and
+negates the left side. Multiplication by four is invertible at exponent
+three, so the fourth bracket vanishes. The four generators were
+arbitrary, hence the whole group has class at most three. Collection
+now proves the exponent assertion for all words.
+
+\smallskip
+\noindent\emph{Sharpness.}
+Over $\F_3$ form the nonunital algebra on the nonempty words without
+repeated letters in $a,b,c,d$. Multiply by concatenation, with a
+repeated letter giving zero. Factor by the two-sided ideal generated
+by the sum of all six orderings of each triple of distinct letters.
+Call the resulting nilpotent algebra $J$. In the finite $3$-group
+$1+J$ take the subgroup generated by $1+a,1+b,1+c,1+d$, allowing
+inverses $1-a,\ldots,1-d$. For a product $1+z$ of length at most
+three, $z^3=0$. Only the six orderings of three distinct letters can
+occur and they have the same coefficient.
+
+For the four positive letters in the displayed order the coefficients
+in $z^3$ at $abcd,acbd$ before quotienting are $3,2$, respectively,
+by the possible placements of a consecutive pair among the three
+factors. The difference of these coefficient functionals annihilates
+the degree-four part of the ideal. Indeed that part is spanned by
+left and right letter multiples of the symmetrizers, and the two words
+have the same first and last letters. Thus the difference detects a
+nonzero cube term in the quotient, so $(1+z)^3\ne1$.
+\end{proof}
+
+\paragraph{An obstruction at radius two.}
+Even nilpotence can fail at radius two. On $\F_7^3$ take $\omega=2$,
+$x=\operatorname{diag}(1,\omega,\omega^2)$, $y(u,v,w)=(w,u,v)$ and
+$z_0=\omega xy$. The relation $xy=\omega yx$ gives a group
+$\ang{x,y}$ of order $27$ and exponent three, containing $\omega I$.
+Let $z$ have linear part $z_0$ and fix $p=(1-\omega,0,0)$.
+It also fixes $q=(1,1,1)$, since $z_0(q-p)=q-p$. The pairs from
+$x,y,z$ have common fixed points $0,p,q$, respectively. After a
+translation each pair therefore generates a group isomorphic to a
+subgroup of $\ang{x,y}$. Every word of length at most two in the
+symmetric marking has cube one. Yet $zz_0^{-1}$ is a nonzero
+translation of order seven moved by $\omega I$. These elements of
+coprime orders fail to commute, precluding nilpotence. The group is
+finite soluble by its affine description.
+
+For the descent in \secref{lengths}, Proposition~\ref{cubeprop} gives
+a word of length at most $4L$ with nontrivial cube whenever $N>V$,
+hence weight at most $12$ after cubing. This alone would exceed the
+quadratic allowance at three points. The examples leave undecided
+whether radius three forces nilpotence for finite soluble groups.
+For squares the relations $x^2=y^2=(xy)^2=1$ force commutativity,
+but testing pair products can still cost four. A finite group of
+exponent dividing four is a $2$-group by Cauchy's theorem, whereas
+$S_3$ has exponent six and is not nilpotent.
+
+
+\section{The counting radius and finite verification}\label{checks}
+
+\subsection{What the count gives}
+
+Even if a basis consists of conjugates of one word of length $L$, the
+direct spelling of a product of $m$ basis elements can cost $mL$ before
+the conjugators are counted. Restricting to $m=o(r)$ choices does not
+retain exponentially many subsets of the basis. For $1\le m\le r/2$,
+\[
+             \sum_{i=0}^m\binom ri\le(m+1)(er/m)^m ,
+\]
+whose logarithm is $o(r)$ when $m/r\to0$. This observation concerns
+only that truncation of the count. It gives no lower bound on the
+length of shortest representatives in the quotient.
+
+Extra structure can shorten the products. In a restricted permutational
+wreath product let $a$ be a nonidentity lamp at $x$ and let $c$ be
+a shift whose orbit through $x$ has size $r$. For $m\le r$ the words
+\[
+           a^{\epsilon_1}c\,a^{\epsilon_2}c\cdots a^{\epsilon_m}c,
+                   \qquad \epsilon_i\in\{0,1\},
+\]
+give $2^m$ distinct elements, as moving all shifts to the right shows.
+Their length is at most $m(|a|+|c|)$ in the fixed marking, and at
+most $2m$ in a marking containing both $a$ and $c$. The normal
+closure of the lamp subgroup at $x$ is precisely the direct sum
+over the orbit of $x$ under the whole acting group. If that orbit
+is infinite, take a nonidentity lamp of length $L$ at $x$. Its
+normal closure has support meeting infinitely many coordinates and
+cannot be finitely generated, since every element of the base has
+finite support. The chain in Lemma~\ref{closure} is therefore strictly
+increasing and gives $\gamma(kL+2k^2)\ge2^k$ for every $k\ge1$.
+
+More generally, for $0<\theta<1/2$ and $\log\gamma(n)\le Cn^\theta$,
+the calculation in Lemma~\ref{closure} yields
+\[
+     k^{1/\theta-1}\le(C/\log2)^{1/\theta}(M+2k).
+\]
+Splitting at $k=M$ gives an additive error
+$O_{C,\theta}(M^{\theta/(1-\theta)})$, still summable after geometric
+normalization in \eqref{cost}. This change alone leaves the cubic
+radius unchanged. The transitions $4\to4$ and $4\to3\to4$ use the
+full quadratic allowances $16=4^2$ and $18\cdot8=(4\cdot3)^2$.
+These upper bounds impose no restriction on other choices of words.
+The square-root gap for the whole residually soluble class is beyond
+this argument.
+
+\subsection{Scope of the finite checks}
+
+The companion program reconstructs the groups from permutations and
+finite field operations. It uses integer and rational arithmetic,
+including outward rounding for the logarithmic comparison in
+\secref{intro}. We describe the checks in sufficient detail to
+distinguish direct enumeration from counting by isomorphism type.
+
+\paragraph{Subgroups and two-coordinate projections.}
+Starting at the identity, the program adjoins cyclic extensions of
+prime index inside normalizers. This reaches every subgroup since a
+nontrivial finite soluble group has a normal subgroup of prime index.
+For each of the groups below it checks normal inclusions, including
+equality, the operations $\D,\T$, and local commutator and power tests.
+Here $F=\F_2^4$ as in \secref{four}.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Group $H$ & Subgroups & Normal pairs & Subgroups of $H^2$ & Graphs\\
+\midrule
+$S_3$ & 6 & 12 & 60 & 18\\
+$S_4$ & 30 & 93 & $2\,976$ & 444\\
+$\AGL_2(3)$ & 646 & $3\,099$ & $2\,940\,384$ & $296\,352$\\
+$F\rtimes S_4$ & $1\,659$ & $16\,676$ & $304\,781\,796$ & $9\,047\,232$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns are counts. A subgroup of $H^2$ with projections
+$H_1,H_2$ determines normal subgroups $N_i\trianglelefteq H_i$
+supported in the individual coordinates. A lift on one side determines
+a coset on the other, giving an isomorphism $H_1/N_1\cong H_2/N_2$.
+Conversely each such isomorphism defines a pullback. If $n_C$ is the
+number of sections of $H$ of isomorphism type $C$, the count is
+$\sum_C n_C^2|\operatorname{Aut}(C)|$. Restricting to trivial $N_i$
+counts graphs of isomorphisms between the projections. The program
+uses quotient tables and extension of maps along generating edges.
+
+\paragraph{Four and nine points.}
+The square criterion is tested in all $351$ subgroups of $F\rtimes A_4$.
+The row argument for \eqref{variation} is checked on $48$ ordered
+pairs of three-cycles with distinct fixed points and $18$ pairs of
+internal plane maps with nonidentity involutory product. The program
+also evaluates the fourth-power word directly on $R^4$. After relabeling
+to $s=(123)$ and $t=(124)$ or $(142)$, basis changes normalize the
+labels along $1\to2\to3$ for $s$ and the arrow out of $4$ for $t$,
+since these edges form a tree. This leaves $2\cdot6^5=15\,552$
+assignments. In all $7\,776$ satisfying the square condition
+\eqref{odd} and the fourth-power condition on the module, variation by
+a basis vector changes the fourth power. The variation is a difference,
+so it is independent of translation offsets in an actual lift.
+
+For Lemma~\ref{cyclelemma} the program builds the $216$ elements of
+$A$ by affine frames. For each of the $144$ elements of $A\setminus P$
+and each of $k=4,6$ it searches the conjugates of the element and
+its inverse for a product of order $k$ with the required moved cycle.
+All $288$ searches succeed. It also checks the $32$ translation-invariant
+binary subspaces on nine points, the applicable quaternion tests,
+and every signing of a cycle of length three or six in the row
+calculation. Other finite models include the semilinear actions at
+eight and sixteen, $S_3\wr S_2$, the signed action on three coordinates
+and the prime affine actions at five and seven.
+
+\paragraph{The full wreath product on two levels.}
+A separate comparison restricts the operations to $\D$ and $\T$.
+For $W_2=S_4^4\rtimes S_4$ of order $7\,962\,624$, let
+$Y\trianglelefteq W_2$. The projections of $Y\cap S_4^4$ have a
+common normal image $L\trianglelefteq S_4$. Commuting with elements
+supported at one coordinate gives $[L,S_4]^4\le Y$. A moving top
+forces $L=S_4$ by moving the support of an arbitrary such element.
+From $L=1,R,A_4,S_4$ one obtains $1,R^4$ and the inverse images
+of the eleven normal subgroups of the sign quotient. The program
+certifies operation subgroup orders by containment and matching
+lower bounds from products along the prime-index chains
+$S_4>A_4>R>C_2>1$. The minimum weight is $2\,560$ when only
+compositions of $\D$ and $\T$ are allowed.
+
+\paragraph{Uniformity and arithmetic.}
+The program generates all $212$ subspaces of $\F_3^4$ for the functional
+separation in \secref{four}. It also combines local conditions at four
+and nine points under adjoining another coordinate. Existence of a
+witness is combined by disjunction, and universal identities by
+conjunction. A generating set must meet a specified set of letters if
+the remaining letters together fail to generate. Each of the two
+finite computations stabilizes with four states.
+
+The dimension recurrence is evaluated through $128$ with a common
+upper bound for primes at least five. The script checks the floor at
+eight, the cutoff for \eqref{exceptions}, the rational inequalities in
+\eqref{transition} with a normalized bound for the long binary case,
+and the two counterexamples in \secref{cubes}. These calculations
+supplement the proofs. In particular, the passage to any number of
+coordinates uses the universal word identities and the argument on
+the actual module in \secref{terminal}. It does not assume that pairs
+of projections determine the group. The tree induction, representation
+arguments, collection of commutators and passage to infinite groups
+are mathematical arguments outside the scope of the finite checks.
+
+\section*{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+
+\bibitem{EM}
+S.~Eberhard and E.~Maini,
+The growth of residually soluble groups,
+\emph{Proc. Amer. Math. Soc.}, to appear.
+\href{https://arxiv.org/abs/2511.07018}{arXiv:2511.07018} (2025, revised 2026).
+
+\bibitem{EMST}
+S.~Eberhard, E.~Maini, L.~Sabatini and G.~Tracey,
+Diameter bounds for arbitrary finite groups and applications,
+\href{https://arxiv.org/abs/2604.15303}{arXiv:2604.15303} (2026).
+
+\bibitem{Graded}
+R.~I.~Grigorchuk,
+\href{https://doi.org/10.1070/SM1990v066n01ABEH002083}{On the
+Hilbert--Poincar\'e series of graded algebras associated with groups},
+\emph{Mat. Sb.} \textbf{180} (1989), no.~2, 207--225.
+English translation, \emph{Math. USSR-Sb.} \textbf{66} (1990), no.~1, 211--229.
+
+\bibitem{Gap}
+R.~I.~Grigorchuk,
+\href{https://doi.org/10.1007/s13373-012-0029-4}{On the Gap Conjecture
+concerning group growth},
+\emph{Bull. Math. Sci.} \textbf{4} (2014), no.~1, 113--128.
+
+\bibitem{Gromov}
+M.~Gromov,
+\href{https://doi.org/10.1007/BF02698687}{Groups of polynomial growth
+and expanding maps} (with an appendix by J.~Tits),
+\emph{Publ. Math. Inst. Hautes \'Etudes Sci.} \textbf{53} (1981), 53--78.
+
+\bibitem{Gupta}
+A.~Gupta,
+Log-squared and stretched-exponential one-radius growth gaps for
+finitely generated groups, preprint (2026).
+\doi{10.5281/zenodo.25223354}.
+
+\bibitem{Levi}
+F.~Levi and B.~L.~van der Waerden,
+\href{https://doi.org/10.1007/BF02940639}{\"Uber eine besondere Klasse
+von Gruppen},
+\emph{Abh. Math. Sem. Univ. Hamburg} \textbf{9} (1933), no.~1, 154--158.
+
+\bibitem{LM}
+A.~Lubotzky and A.~Mann,
+\href{https://doi.org/10.1007/BF01245088}{On groups of polynomial
+subgroup growth},
+\emph{Invent. Math.} \textbf{104} (1991), 521--533.
+
+\bibitem{Milnor}
+J.~Milnor,
+\href{https://doi.org/10.4310/jdg/1214428659}{Growth of finitely
+generated solvable groups},
+\emph{J. Differential Geom.} \textbf{2} (1968), no.~4, 447--449.
+
+\bibitem{Shalev}
+A.~Shalev,
+\href{https://doi.org/10.1112/jlms/s2-46.1.111}{Growth functions,
+$p$-adic analytic groups, and groups of finite coclass},
+\emph{J. London Math. Soc.} (2) \textbf{46} (1992), no.~1, 111--122.
+
+\bibitem{Wilson05}
+J.~S.~Wilson,
+\href{https://doi.org/10.1112/S0024610704005757}{On the growth of
+residually soluble groups},
+\emph{J. London Math. Soc.} (2) \textbf{71} (2005), no.~1, 121--132.
+
+\bibitem{Wilson11}
+J.~S.~Wilson,
+\href{https://doi.org/10.1112/blms/bdq124}{The gap in the growth of
+residually soluble groups},
+\emph{Bull. Lond. Math. Soc.} \textbf{43} (2011), no.~3, 576--582.
+
+\bibitem{Wolf}
+J.~A.~Wolf,
+\href{https://doi.org/10.4310/jdg/1214428658}{Growth of finitely
+generated solvable groups and curvature of Riemannian manifolds},
+\emph{J. Differential Geom.} \textbf{2} (1968), no.~4, 421--446.
+
+\end{thebibliography}
+\end{document}
